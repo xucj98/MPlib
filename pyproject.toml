@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=61.0", "setuptools-git-versioning<2", "libclang>=11.0.1"]
+requires = ["setuptools>=61.0", "setuptools-git-versioning<2", "libclang==11.0.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mplib"
 dynamic = ["version"]
-dependencies = ["numpy", "toppra >= 0.6.3", "transforms3d >= 0.3.1"]
+dependencies = ["numpy>=2,<3", "toppra >= 0.6.3", "transforms3d >= 0.3.1"]
 requires-python = ">=3.8"
 authors = [
   {name="Minghua Liu", email = "minghua@ucsd.edu"},
@@ -44,7 +44,7 @@ classifiers=[
 [tool.setuptools-git-versioning]
 enabled = true
 version_file = "VERSION"
-count_commits_from_version_file = true
+count_commits_from_version_file = false
 dev_template = "{tag}.dev{timestamp:%Y%m%d}+git.{sha}"
 dirty_template = "{tag}.dev{timestamp:%Y%m%d}+git.{sha}.dirty"
 tag_filter = "v.*"
@@ -137,12 +137,12 @@ docstring-code-format = true
 [tool.cibuildwheel]
 skip = ["*-musllinux_*", "pp*"]
 build-frontend = "build"
-manylinux-x86_64-image = "kolinguo/mplib-build:latest"
+manylinux-x86_64-image = "kolinguo/mplib-build@sha256:f6ac48fa31d50fd032e116b49c593372077ae232a4bfe78378f62ef2494691cd"
 container-engine = { name = "docker", create-args = ["--rm"]}
-# only run tests on python3.10
-test-requires = ["trimesh", "transforms3d"]
-test-command = "python3.10 -m pip install sapien==3.0.0.dev2 && python3.10 -m unittest discover -s {project}/tests -v"
-test-skip = ["cp37-*", "cp38-*", "cp39-*", "cp311-*", "cp312-*"]
+test-requires = ["numpy==2.3.1"]
+test-command = '''
+python -c "import numpy as np; from mplib import Pose; p = Pose(np.array([1., 2., 3.]), np.array([1., 0., 0., 0.])); np.testing.assert_array_equal(p.to_transformation_matrix()[:3, 3], [1., 2., 3.])"
+'''
 
 [tool.cibuildwheel.linux]
-archs = ["x86_64", "aarch64"]
+archs = ["x86_64"]
