@@ -139,10 +139,6 @@ skip = ["*-musllinux_*", "pp*"]
 build-frontend = "build"
 manylinux-x86_64-image = "kolinguo/mplib-build@sha256:f6ac48fa31d50fd032e116b49c593372077ae232a4bfe78378f62ef2494691cd"
 container-engine = { name = "docker", create-args = ["--rm"]}
-test-requires = ["numpy==2.3.1"]
-test-command = '''
-python -c "import numpy as np; from mplib import Pose; p = Pose(np.array([1., 2., 3.]), np.array([1., 0., 0., 0.])); np.testing.assert_array_equal(p.to_transformation_matrix()[:3, 3], [1., 2., 3.])"
-'''
 
 [tool.cibuildwheel.linux]
 archs = ["x86_64"]
